@@ -38,15 +38,13 @@ nav a{margin-left:1.2rem;text-decoration:none;color:var(--muted);font-weight:500
 nav a:hover{color:var(--ink)}
 
 /* Photographic hero */
-.stage{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#fff;background:linear-gradient(160deg,#0C1D24,#1B4A5A 60%,#2E6B73);overflow:hidden}
-.stage-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
-.burst{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;mix-blend-mode:screen}
-.stage-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,26,.6) 0,rgba(6,20,26,.12) 24%,rgba(6,20,26,.18) 50%,rgba(6,20,26,.72) 100%)}
-.stage .wrap{max-width:1200px;width:100%;position:relative;z-index:1}
+.stage{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#0E2A33;background:linear-gradient(180deg,#F28A1C 0%,#F6B46A 28%,#F3DDBF 62%,#FFFFFF 100%);overflow:hidden}
+.burst{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2}
+.stage .wrap{max-width:1200px;width:100%;position:relative;z-index:3}
 .stage header.top{padding-top:calc(1.8rem + env(safe-area-inset-top,0px))}
-.stage .brand{color:#fff}
-.stage nav a{color:rgba(255,255,255,.88)}
-.stage nav a:hover{color:#fff}
+.stage .brand{color:#0E2A33}
+.stage nav a{color:rgba(14,42,51,.85)}
+.stage nav a:hover{color:#000}
 .stage-copy{margin-top:auto;padding-bottom:calc(clamp(3rem,11vh,6.5rem) + env(safe-area-inset-bottom,0px))}
 .stage-copy h1{font-size:clamp(2.8rem,8.5vw,6.4rem);font-weight:600;line-height:1.02;letter-spacing:-.015em;max-width:11ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .stage-copy p{margin:1.3rem 0 0;max-width:44ch;font-size:clamp(1rem,1.9vw,1.2rem);line-height:1.55;color:rgba(255,255,255,.9);text-shadow:0 1px 12px rgba(0,0,0,.4)}
@@ -139,8 +137,8 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px sol
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,#F28A1C,#FFC36B);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .brand{flex-direction:row;align-items:center;gap:.75rem}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15}
-.brand .tagline{color:#FFB15C;opacity:1}
-.mark{flex:none;width:2.4rem;height:2.4rem;fill:#F28A1C}
+.brand .tagline{color:#0E2A33;opacity:.8}
+.mark{flex:none;width:2.4rem;height:2.4rem;fill:#0E2A33}
 .ghost{background:#F28A1C;border-color:#F28A1C;color:#1A1004;display:inline-flex;align-items:center;gap:.7rem;box-shadow:0 10px 30px rgba(242,138,28,.35)}
 .ghost:hover,.ghost:focus-visible{background:#FFB15C;border-color:#FFB15C;color:#1A1004}
 .ghost .arr{display:inline-block;animation:bob 1.6s ease-in-out infinite}
@@ -168,12 +166,10 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px sol
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <section class="stage" id="top">
-  <img class="stage-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Hochspannungsmast_Teuchatz_P1320544-PS.jpg?width=2400" alt="High-voltage transmission tower seen from below in fog" fetchpriority="high" decoding="async" onerror="this.remove()">
-  <div class="stage-shade"></div>
   <canvas class="burst" id="burst" aria-hidden="true"></canvas>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F28A1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4 L32 10"/><path d="M14 14 L50 14"/><path d="M22 26 L42 26"/><path d="M32 10 L24 62"/><path d="M32 10 L40 62"/><path d="M27 38 L37 38"/><path d="M25.5 50 L38.5 50"/><path d="M28 38 L38.5 50"/><path d="M36 38 L25.5 50"/><path d="M29.2 26 L35 38"/><path d="M34.8 26 L29 38"/><path d="M32 10 L26.5 26"/><path d="M32 10 L37.5 26"/><path d="M14 14 L26.5 26"/><path d="M50 14 L37.5 26"/><path d="M14 14 L14 19"/><path d="M50 14 L50 19"/><path d="M22 26 L22 31"/><path d="M42 26 L42 31"/></g></svg><span class="brand-txt">Watt The Fact<span class="tagline">Facts. Figures. And a little Spark.</span></span></a>
+      <a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#0E2A33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4 L32 10"/><path d="M14 14 L50 14"/><path d="M22 26 L42 26"/><path d="M32 10 L24 62"/><path d="M32 10 L40 62"/><path d="M27 38 L37 38"/><path d="M25.5 50 L38.5 50"/><path d="M28 38 L38.5 50"/><path d="M36 38 L25.5 50"/><path d="M29.2 26 L35 38"/><path d="M34.8 26 L29 38"/><path d="M32 10 L26.5 26"/><path d="M32 10 L37.5 26"/><path d="M14 14 L26.5 26"/><path d="M50 14 L37.5 26"/><path d="M14 14 L14 19"/><path d="M50 14 L50 19"/><path d="M22 26 L22 31"/><path d="M42 26 L42 31"/></g></svg><span class="brand-txt">Watt The Fact<span class="tagline">Facts. Figures. And a little Spark.</span></span></a>
       <nav aria-label="Main"><a href="#expertise">Expertise</a><a href="#toolkits">Toolkits</a><a href="#insights">Insights</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     </header>
   </div>
@@ -351,11 +347,11 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
         const dx=m.x-tx, dy=m.y-ty, d2=dx*dx+dy*dy, f=Math.exp(-d2/(sig*sig))*m.s;
         tx+=dx*f*.55; ty+=dy*f*.55;
         const g=ctx.createLinearGradient(ox,oy,tx,ty);
-        g.addColorStop(0,'rgba(242,138,28,.05)');
-        g.addColorStop(.6,'rgba(255,120,90,'+(.35+.4*f)+')');
-        g.addColorStop(1,'rgba(214,92,255,'+(.7+.3*f)+')');
+        g.addColorStop(0,'rgba(190,60,20,.10)');
+        g.addColorStop(.6,'rgba(200,40,110,'+(.35+.4*f)+')');
+        g.addColorStop(1,'rgba(120,40,200,'+(.75+.25*f)+')');
         ctx.strokeStyle=g; ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(tx,ty); ctx.stroke();
-        ctx.fillStyle='rgba(255,196,120,'+(.65+.35*f)+')';
+        ctx.fillStyle='rgba(110,30,170,'+(.7+.3*f)+')';
         ctx.beginPath(); ctx.arc(tx,ty,r.dot*(1+f*.8),0,6.283); ctx.fill();
       }
     }
