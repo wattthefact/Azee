@@ -39,6 +39,7 @@ nav a:hover{color:var(--ink)}
 
 /* Photographic hero */
 .stage{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#fff;background:linear-gradient(180deg,#1A1F6B 0%,#10154F 40%,#0A0E36 75%,#05071F 100%);overflow:hidden}
+.grid-bg{position:absolute;left:0;bottom:0;width:100%;height:auto;z-index:1;pointer-events:none}
 .burst{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2}
 .stage .wrap{max-width:1200px;width:100%;position:relative;z-index:3}
 .stage header.top{padding-top:calc(1.8rem + env(safe-area-inset-top,0px))}
@@ -99,6 +100,7 @@ section h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.6rem}
 footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
 .note{background:var(--accent-soft);border:1px dashed var(--amber);padding:.6rem .9rem;border-radius:6px;font-size:.9rem;margin-bottom:1.4rem}
 @media (max-width:720px){
+.grid-bg{width:230%;left:-65%}
   .panel,.about{grid-template-columns:1fr}
   .row{grid-template-columns:1fr;gap:.2rem}
   .bus{grid-template-columns:1fr 1fr}
@@ -176,6 +178,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px sol
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <section class="stage" id="top">
+  <svg class="grid-bg" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><symbol id="twr" viewBox="0 0 64 64"><g fill="none" stroke="rgba(150,178,255,.30)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4 L32 10" vector-effect="non-scaling-stroke"/><path d="M14 14 L50 14" vector-effect="non-scaling-stroke"/><path d="M22 26 L42 26" vector-effect="non-scaling-stroke"/><path d="M32 10 L24 62" vector-effect="non-scaling-stroke"/><path d="M32 10 L40 62" vector-effect="non-scaling-stroke"/><path d="M27 38 L37 38" vector-effect="non-scaling-stroke"/><path d="M25.5 50 L38.5 50" vector-effect="non-scaling-stroke"/><path d="M28 38 L38.5 50" vector-effect="non-scaling-stroke"/><path d="M36 38 L25.5 50" vector-effect="non-scaling-stroke"/><path d="M29.2 26 L35 38" vector-effect="non-scaling-stroke"/><path d="M34.8 26 L29 38" vector-effect="non-scaling-stroke"/><path d="M32 10 L26.5 26" vector-effect="non-scaling-stroke"/><path d="M32 10 L37.5 26" vector-effect="non-scaling-stroke"/><path d="M14 14 L26.5 26" vector-effect="non-scaling-stroke"/><path d="M50 14 L37.5 26" vector-effect="non-scaling-stroke"/></g></symbol></defs><g stroke="rgba(150,178,255,.20)" stroke-width="1" fill="none"><path d="M-163.2 176.0 Q-33.2 228.0 96.8 176.0" vector-effect="non-scaling-stroke"/><path d="M-76.8 176.0 Q53.2 228.0 183.2 176.0" vector-effect="non-scaling-stroke"/><path d="M-144.0 204.8 Q-14.0 272.8 116.0 204.8" vector-effect="non-scaling-stroke"/><path d="M-96.0 204.8 Q34.0 272.8 164.0 204.8" vector-effect="non-scaling-stroke"/><path d="M96.8 176.0 Q286.8 228.0 476.8 176.0" vector-effect="non-scaling-stroke"/><path d="M183.2 176.0 Q373.2 228.0 563.2 176.0" vector-effect="non-scaling-stroke"/><path d="M116.0 204.8 Q306.0 272.8 496.0 204.8" vector-effect="non-scaling-stroke"/><path d="M164.0 204.8 Q354.0 272.8 544.0 204.8" vector-effect="non-scaling-stroke"/><path d="M476.8 176.0 Q756.8 228.0 1036.8 176.0" vector-effect="non-scaling-stroke"/><path d="M563.2 176.0 Q843.2 228.0 1123.2 176.0" vector-effect="non-scaling-stroke"/><path d="M496.0 204.8 Q776.0 272.8 1056.0 204.8" vector-effect="non-scaling-stroke"/><path d="M544.0 204.8 Q824.0 272.8 1104.0 204.8" vector-effect="non-scaling-stroke"/><path d="M1036.8 176.0 Q1226.8 228.0 1416.8 176.0" vector-effect="non-scaling-stroke"/><path d="M1123.2 176.0 Q1313.2 228.0 1503.2 176.0" vector-effect="non-scaling-stroke"/><path d="M1056.0 204.8 Q1246.0 272.8 1436.0 204.8" vector-effect="non-scaling-stroke"/><path d="M1104.0 204.8 Q1294.0 272.8 1484.0 204.8" vector-effect="non-scaling-stroke"/><path d="M1416.8 176.0 Q1546.8 228.0 1676.8 176.0" vector-effect="non-scaling-stroke"/><path d="M1503.2 176.0 Q1633.2 228.0 1763.2 176.0" vector-effect="non-scaling-stroke"/><path d="M1436.0 204.8 Q1566.0 272.8 1696.0 204.8" vector-effect="non-scaling-stroke"/><path d="M1484.0 204.8 Q1614.0 272.8 1744.0 204.8" vector-effect="non-scaling-stroke"/></g><use href="#twr" x="63.2" y="142.4" width="153.6" height="153.6"/><use href="#twr" x="443.2" y="142.4" width="153.6" height="153.6"/><use href="#twr" x="1003.2" y="142.4" width="153.6" height="153.6"/><use href="#twr" x="1383.2" y="142.4" width="153.6" height="153.6"/></svg>
   <canvas class="burst" id="burst" aria-hidden="true"></canvas>
   <div class="wrap">
     <header class="top">
@@ -198,8 +201,8 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px sol
           <button class="node" role="tab" aria-selected="true" data-k="reg"><span class="dot" aria-hidden="true">§</span><span class="lbl">Policy and regulation</span></button>
           <button class="node" role="tab" aria-selected="false" data-k="dpr"><span class="dot" aria-hidden="true">≡</span><span class="lbl">DPRs and studies</span></button>
           <button class="node" role="tab" aria-selected="false" data-k="h2"><span class="dot" aria-hidden="true">H₂</span><span class="lbl">Green hydrogen</span></button>
-          <button class="node" role="tab" aria-selected="false" data-k="bess"><span class="dot" aria-hidden="true">▮</span><span class="lbl">Battery storage</span></button>
-          <button class="node" role="tab" aria-selected="false" data-k="re"><span class="dot" aria-hidden="true">☀</span><span class="lbl">RE farms</span></button>
+          <button class="node" role="tab" aria-selected="false" data-k="bess"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3"/><path d="M9 10l-1.5 4h3L9 18" transform="translate(1 -1)"/></svg></span><span class="lbl">Battery storage</span></button>
+          <button class="node" role="tab" aria-selected="false" data-k="re"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14l2 10H3z"/><path d="M8.7 5L7.5 15M15.3 5l1.2 10M4 10h16"/><path d="M12 15v5M8 20h8"/></svg></span><span class="lbl">RE farms</span></button>
         </div>
         <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
       </div>
@@ -327,17 +330,25 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 </script>
 <script>
 /* Floating 3D spark sphere: rotates, floats, tilts toward the pointer,
-   and throws electric sparks off the ray tips as the mouse moves */
+   and sheds twinkling star sprinkles off the ray tips as the mouse moves */
 (function(){
   const cv=document.getElementById('burst'); if(!cv) return;
   const stage=cv.parentElement, ctx=cv.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const N=420, MAXSPARKS=140; let W=0,H=0,dpr=1,visible=true,fr=0;
+  const N=420, MAXSPARKS=320; let W=0,H=0,dpr=1,visible=true,fr=0;
   const rays=[];
   for(let i=0;i<N;i++){
     const y=1-2*(i+.5)/N, r=Math.sqrt(1-y*y), th=i*2.399963;
-    rays.push({x:Math.cos(th)*r,y:y,z:Math.sin(th)*r,l:.55+Math.random()*.45,dot:1.1+Math.random()*1.6});
+    rays.push({id:i,x:Math.cos(th)*r,y:y,z:Math.sin(th)*r,l:.55+Math.random()*.45,dot:1.1+Math.random()*1.6});
   }
+  /* grid mesh: every 7th ray is a 'substation' node joined to its 3 nearest neighbours */
+  const nodes=[]; for(let i=0;i<N;i+=7) nodes.push(i);
+  const links=[]; { const seen=new Set();
+    for(const a of nodes){
+      const near=nodes.filter(b=>b!==a).map(b=>({b,d:rays[a].x*rays[b].x+rays[a].y*rays[b].y+rays[a].z*rays[b].z})).sort((u,v)=>v.d-u.d).slice(0,3);
+      for(const n of near){const k=a<n.b?a+'-'+n.b:n.b+'-'+a; if(!seen.has(k)){seen.add(k);links.push([a,n.b])}}
+    } }
+  const T=new Array(N);
   const sparks=[];
   const m={x:0,y:0,tx:0,ty:0,on:false,s:0,yaw:0,pitch:.25,vy:0,speed:0,lx:null,ly:null};
   function size(){
@@ -346,40 +357,41 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
     cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
     if(!m.on){m.x=m.tx=W*.5;m.y=m.ty=H*.5}
   }
-  /* a spark = short jagged lightning bolt growing outward from a tip */
-  function zig(sp){
-    sp.pts=[[sp.x,sp.y]];
-    const n=4;
-    for(let k=1;k<=n;k++){
-      const d=sp.len*k/n, j=(Math.random()-.5)*sp.len*.55*(k/n+.3);
-      sp.pts.push([sp.x+sp.dx*d-sp.dy*j, sp.y+sp.dy*d+sp.dx*j]);
+  /* twinkling star sprinkles: tiny glints that drift off the tips and flicker out */
+  const COLS=[[255,246,220],[255,224,150],[255,190,90],[255,150,40],[190,215,255]];
+  function spawn(q,n){
+    const dx=q.tx-q.x0, dy=q.ty-q.y0, l=Math.hypot(dx,dy)||1, ux=dx/l, uy=dy/l;
+    for(let k=0;k<n&&sparks.length<MAXSPARKS;k++){
+      const ang=Math.atan2(uy,ux)+(Math.random()-.5)*1.6, v=.15+Math.random()*.7;
+      const big=Math.random()<.22;
+      sparks.push({x:q.tx+(Math.random()-.5)*6,y:q.ty+(Math.random()-.5)*6,
+        vx:Math.cos(ang)*v,vy:Math.sin(ang)*v-.05,
+        r:big?1.6+Math.random()*1.4:.5+Math.random()*.9, big:big,
+        age:0,max:45+Math.random()*55, ph:Math.random()*6.28, fq:.35+Math.random()*.5,
+        c:COLS[Math.random()<.14?4:Math.floor(Math.random()*4)]});
     }
   }
-  function spawn(q){
-    if(sparks.length>=MAXSPARKS) return;
-    const dx=q.tx-q.x0, dy=q.ty-q.y0, l=Math.hypot(dx,dy)||1;
-    const sp={x:q.tx,y:q.ty,dx:dx/l,dy:dy/l,len:9+Math.random()*20,age:0,max:14+Math.random()*16,hue:Math.random()};
-    zig(sp); sparks.push(sp);
-  }
   function drawSparks(){
-    ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.save(); ctx.globalCompositeOperation='lighter';
     for(let i=sparks.length-1;i>=0;i--){
-      const sp=sparks[i]; sp.age++;
-      if(sp.age>=sp.max){sparks.splice(i,1);continue}
-      if(fr%2===0) zig(sp);                       /* crackle */
-      const life=1-sp.age/sp.max, grow=Math.min(1,sp.age/4);
-      const pts=sp.pts;
-      const blue=sp.hue>.72;                      /* a few blue-white arcs */
-      ctx.shadowBlur=10; ctx.shadowColor=blue?'rgba(120,170,255,'+life+')':'rgba(255,150,30,'+life+')';
-      ctx.strokeStyle=blue?'rgba(190,215,255,'+(.95*life)+')':'rgba(255,232,170,'+(.95*life)+')';
-      ctx.lineWidth=1.1+life*.8;
-      ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
-      const upto=Math.max(1,Math.round((pts.length-1)*grow));
-      for(let k=1;k<=upto;k++) ctx.lineTo(pts[k][0],pts[k][1]);
-      ctx.stroke();
-      ctx.shadowBlur=0;                            /* bright core dot at the tip */
-      ctx.fillStyle='rgba(255,250,225,'+life+')';
-      ctx.beginPath(); ctx.arc(sp.x,sp.y,1.2+life*1.6,0,6.283); ctx.fill();
+      const p=sparks[i]; p.age++;
+      if(p.age>=p.max){sparks.splice(i,1);continue}
+      p.x+=p.vx; p.y+=p.vy; p.vx*=.975; p.vy*=.975;
+      const t=p.age/p.max, env=Math.sin(Math.PI*Math.min(1,t*1.15));   /* fade in, fade out */
+      const tw=.5+.5*Math.sin(p.ph+p.age*p.fq);                         /* twinkle */
+      const al=env*(.25+.75*tw), c=p.c;
+      if(p.big){                                                         /* 4-point star glint */
+        const L=p.r*(2.2+2.2*tw);
+        ctx.shadowBlur=8; ctx.shadowColor='rgba('+c[0]+','+c[1]+','+c[2]+','+al+')';
+        ctx.strokeStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+al+')'; ctx.lineWidth=.8; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(p.x-L,p.y); ctx.lineTo(p.x+L,p.y); ctx.moveTo(p.x,p.y-L); ctx.lineTo(p.x,p.y+L); ctx.stroke();
+        ctx.shadowBlur=0;
+        ctx.fillStyle='rgba(255,255,255,'+al+')';
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r*.55,0,6.283); ctx.fill();
+      }else{                                                             /* tiny sprinkle dot */
+        ctx.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+al+')';
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r*(.7+.5*tw),0,6.283); ctx.fill();
+      }
     }
     ctx.restore();
   }
@@ -401,10 +413,22 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
         let tx=cx+x*L*per, ty=cy+y*L*per;
         const dx=m.x-tx, dy=m.y-ty, f=Math.exp(-(dx*dx+dy*dy)/(R*R*.25))*m.s;
         tx+=dx*f*.35; ty+=dy*f*.35;
-        P.push({tx,ty,z,per,f,d:r.dot,x0:cx+x*R*.04,y0:cy+y*R*.04});
+        const o={tx,ty,z,per,f,d:r.dot,x0:cx+x*R*.04,y0:cy+y*R*.04}; P.push(o); T[r.id]=o;
       }
       P.sort((a,b)=>a.z-b.z);
       ctx.clearRect(0,0,W,H); ctx.lineCap='round';
+      /* mesh first, so rays and sparkle sit on top */
+      ctx.lineWidth=.8;
+      for(const [a,b] of links){
+        const u=T[a], v=T[b], dep=((u.z+v.z)/2+1)/2, f=Math.max(u.f,v.f);
+        ctx.strokeStyle='rgba(150,180,255,'+(.10+.22*dep+.35*f)+')';
+        ctx.beginPath(); ctx.moveTo(u.tx,u.ty); ctx.lineTo(v.tx,v.ty); ctx.stroke();
+      }
+      for(const a of nodes){
+        const u=T[a], dep=(u.z+1)/2;
+        ctx.strokeStyle='rgba(170,198,255,'+(.25+.5*dep)+')'; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.arc(u.tx,u.ty,2.6+2.2*dep+u.f*2,0,6.283); ctx.stroke();
+      }
       for(const q of P){
         const dep=(q.z+1)/2, al=.4+.6*dep;
         const g=ctx.createLinearGradient(q.x0,q.y0,q.tx,q.ty);
@@ -416,10 +440,13 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
         ctx.fillStyle='rgba(255,190,90,'+((.6+.4*q.f)*al)+')';
         ctx.beginPath(); ctx.arc(q.tx,q.ty,q.d*q.per*(.7+.6*dep)*(1+q.f*.8),0,6.283); ctx.fill();
       }
-      /* sparks: only while the mouse is moving, from front-facing tips near the cursor */
-      if(!reduce && m.s>.3 && m.speed>1.5){
-        const rate=Math.min(.35,m.speed*.012);
-        for(const q of P){ if(q.f>.22 && q.z>-.3 && Math.random()<rate*q.f*2) spawn(q); }
+      /* sprinkles: burst off front-facing tips near the cursor while it moves, plus a faint idle twinkle */
+      if(!reduce){
+        if(m.s>.3 && m.speed>1.2){
+          const rate=Math.min(.5,m.speed*.02);
+          for(const q of P){ if(q.f>.18 && q.z>-.4 && Math.random()<rate*q.f*2) spawn(q,1+(Math.random()<.5?1:0)+(Math.random()<.25?1:0)); }
+        }
+        if(fr%6===0){ const q=P[Math.floor(Math.random()*P.length)]; if(q.z>-.2) spawn(q,1); }
       }
       if(!reduce) drawSparks();
     }
