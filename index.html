@@ -112,7 +112,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px sol
 .acc{padding:0;border:0}
 .acc-h{margin:0;font-size:1rem}
 .acc-btn{position:relative;display:flex;align-items:flex-end;width:100%;min-height:clamp(150px,24vh,240px);padding:0;border:0;border-top:1px solid rgba(255,255,255,.18);color:#fff;font:inherit;text-align:left;cursor:pointer;overflow:hidden;background:#13303A}
-.acc-btn::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(6,20,26,.5),rgba(6,20,26,.72)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Hochspannungsmast_Teuchatz_P1320544-PS.jpg?width=2400");background-size:cover;background-position:center var(--pos,50%);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.acc-btn::before{content:"";position:absolute;inset:0;background-image:linear-gradient(100deg,#F28A1C 0%,#F6B46A 55%,#F3DDBF 100%);background-size:cover;background-position:center;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .acc-btn:hover::before{transform:scale(1.05)}
 .acc-row{position:relative;display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;max-width:1200px;margin:0 auto;padding:0 1.25rem 1.8rem}
 .acc-t{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(1.8rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.01em;text-shadow:0 2px 20px rgba(0,0,0,.35)}
@@ -143,7 +143,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px sol
 .ghost:hover,.ghost:focus-visible{background:#FFB15C;border-color:#FFB15C;color:#1A1004}
 .ghost .arr{display:inline-block;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
-.acc-btn::before{background-image:linear-gradient(100deg,rgba(242,138,28,.5),rgba(242,138,28,0) 58%),linear-gradient(rgba(6,20,26,.5),rgba(6,20,26,.72)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Hochspannungsmast_Teuchatz_P1320544-PS.jpg?width=2400")}
+.acc-btn::before{background-image:linear-gradient(100deg,#F28A1C 0%,#F6B46A 55%,#F3DDBF 100%)}
 .acc-l{display:flex;align-items:baseline;gap:clamp(.8rem,2.4vw,1.6rem);min-width:0}
 .acc-n{flex:none;font:600 clamp(.85rem,1.6vw,1rem)/1 "Inter",sans-serif;letter-spacing:.22em;color:#FFA640}
 .acc-t{background:linear-gradient(#F28A1C,#F28A1C) no-repeat 0 100%/0 4px;padding-bottom:.3rem;transition:background-size .55s cubic-bezier(.2,.7,.2,1),color .3s}
@@ -161,6 +161,16 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px sol
 .acc-row{padding-bottom:1.6rem}
 @media (prefers-reduced-motion:reduce){.ghost .arr{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Bands: dark ink on orange-to-beige */
+.acc-btn{color:#0E2A33;border-top:1px solid rgba(14,42,51,.15)}
+.acc-t{text-shadow:none;background-image:linear-gradient(#0E2A33,#0E2A33)}
+.acc-n{color:#0E2A33}
+.acc-btn:hover .acc-t{color:#000}
+.acc-ic{border-color:#0E2A33}
+.acc-ic::before,.acc-ic::after{background:#0E2A33}
+.acc-btn:hover .acc-ic,.acc.open .acc-ic{background:#0E2A33}
+.acc-btn:hover .acc-ic::before,.acc-btn:hover .acc-ic::after,.acc.open .acc-ic::before,.acc.open .acc-ic::after{background:#F6B46A}
+.acc.open .acc-btn{box-shadow:inset 0 -4px 0 #0E2A33}
 </style>
 </head>
 <body>
@@ -256,7 +266,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px sol
 
 <div class="wrap">
 
-  <footer>© 2026 Aqsa Shaikh.<br>Views expressed are personal and do not represent any employer.<br>Cover photo: Hochspannungsmast Teuchatz by Ermell, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via Wikimedia Commons.</footer>
+  <footer>© 2026 Aqsa Shaikh.<br>Views expressed are personal and do not represent any employer.</footer>
 </div>
 
 <script>
@@ -316,43 +326,58 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 })();
 </script>
 <script>
-/* Interactive spark burst: rays lean toward the pointer */
+/* Floating 3D spark sphere: rotates, floats, and tilts toward the pointer */
 (function(){
   const cv=document.getElementById('burst'); if(!cv) return;
   const stage=cv.parentElement, ctx=cv.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const N=260; let W=0,H=0,dpr=1,visible=true;
-  const rays=Array.from({length:N},(_,i)=>{
-    const t=(i+Math.random()*.8)/N;
-    return {a:-Math.PI*(.04+.92*t), l:.45+Math.random()*.55, ph:Math.random()*6.28, dot:1.2+Math.random()*1.8};
-  });
-  const m={x:0,y:0,tx:0,ty:0,on:false,s:0};
+  const N=420; let W=0,H=0,dpr=1,visible=true;
+  const rays=[];
+  for(let i=0;i<N;i++){ /* Fibonacci sphere: even spread of directions */
+    const y=1-2*(i+.5)/N, r=Math.sqrt(1-y*y), th=i*2.399963;
+    rays.push({x:Math.cos(th)*r,y:y,z:Math.sin(th)*r,l:.55+Math.random()*.45,dot:1.1+Math.random()*1.6});
+  }
+  const m={x:0,y:0,tx:0,ty:0,on:false,s:0,yaw:0,pitch:.25,vy:0,vp:0};
   function size(){
     dpr=Math.min(devicePixelRatio||1,2);
     W=stage.clientWidth;H=stage.clientHeight;
     cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    if(!m.on){m.x=m.tx=W*.5;m.y=m.ty=H*.4}
+    if(!m.on){m.x=m.tx=W*.5;m.y=m.ty=H*.5}
   }
   function frame(t){
     if(visible){
       m.x+=(m.tx-m.x)*.08; m.y+=(m.ty-m.y)*.08; m.s+=((m.on?1:0)-m.s)*.06;
-      const ox=W*.5+(m.x-W*.5)*.05, oy=H*1.02+(m.y-H*.5)*.03;
-      const R=Math.min(W*.55,H*.95), sig=Math.max(160,R*.45);
-      ctx.clearRect(0,0,W,H);
-      ctx.lineWidth=1; ctx.lineCap='round';
+      const R=Math.min(W*.34,H*.36);
+      const cx=W*.5+(m.x-W*.5)*.04, cy=H*.5+Math.sin(t*.0009)*H*.018+(m.y-H*.5)*.03; /* gentle float */
+      /* mouse sets a target tilt; sphere also keeps slowly turning */
+      const nx=(m.x/W-.5)*2, ny=(m.y/H-.5)*2;
+      m.yaw+=.0035+(nx*.9*m.s-m.vy)*.04; m.vy+=(nx*.9*m.s-m.vy)*.04;
+      const tp=.25+ny*.7*m.s; m.pitch+=(tp-m.pitch)*.05;
+      const cyw=Math.cos(m.yaw),syw=Math.sin(m.yaw),cp=Math.cos(m.pitch),sp=Math.sin(m.pitch);
+      const P=[];
       for(const r of rays){
-        const idle=Math.sin(t*.0006+r.ph)*.018;
-        const a=r.a+idle, L=R*r.l;
-        let tx=ox+Math.cos(a)*L, ty=oy+Math.sin(a)*L;
-        const dx=m.x-tx, dy=m.y-ty, d2=dx*dx+dy*dy, f=Math.exp(-d2/(sig*sig))*m.s;
-        tx+=dx*f*.55; ty+=dy*f*.55;
-        const g=ctx.createLinearGradient(ox,oy,tx,ty);
-        g.addColorStop(0,'rgba(190,60,20,.10)');
-        g.addColorStop(.6,'rgba(200,40,110,'+(.35+.4*f)+')');
-        g.addColorStop(1,'rgba(120,40,200,'+(.75+.25*f)+')');
-        ctx.strokeStyle=g; ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(tx,ty); ctx.stroke();
-        ctx.fillStyle='rgba(110,30,170,'+(.7+.3*f)+')';
-        ctx.beginPath(); ctx.arc(tx,ty,r.dot*(1+f*.8),0,6.283); ctx.fill();
+        let x=r.x*cyw+r.z*syw, z=-r.x*syw+r.z*cyw, y=r.y;
+        const y2=y*cp-z*sp, z2=y*sp+z*cp; y=y2; z=z2;
+        const per=1/(1-z*.22);           /* mild perspective */
+        const L=R*r.l;
+        let tx=cx+x*L*per, ty=cy+y*L*per;
+        const dx=m.x-tx, dy=m.y-ty, f=Math.exp(-(dx*dx+dy*dy)/(R*R*.25))*m.s;
+        tx+=dx*f*.35; ty+=dy*f*.35;
+        P.push({tx,ty,z,per,f,d:r.dot,x0:cx+x*R*.04,y0:cy+y*R*.04});
+      }
+      P.sort((a,b)=>a.z-b.z);            /* far first, near last */
+      ctx.clearRect(0,0,W,H); ctx.lineCap='round';
+      for(const q of P){
+        const dep=(q.z+1)/2;             /* 0 far .. 1 near */
+        const al=.22+.78*dep;
+        const g=ctx.createLinearGradient(q.x0,q.y0,q.tx,q.ty);
+        g.addColorStop(0,'rgba(190,60,20,'+(.05*al)+')');
+        g.addColorStop(.6,'rgba(200,40,110,'+((.3+.4*q.f)*al)+')');
+        g.addColorStop(1,'rgba(120,40,200,'+((.7+.3*q.f)*al)+')');
+        ctx.strokeStyle=g; ctx.lineWidth=.6+.7*dep;
+        ctx.beginPath(); ctx.moveTo(q.x0,q.y0); ctx.lineTo(q.tx,q.ty); ctx.stroke();
+        ctx.fillStyle='rgba(110,30,170,'+((.55+.45*q.f)*al)+')';
+        ctx.beginPath(); ctx.arc(q.tx,q.ty,q.d*q.per*(.7+.6*dep)*(1+q.f*.8),0,6.283); ctx.fill();
       }
     }
     if(!reduce) requestAnimationFrame(frame);
